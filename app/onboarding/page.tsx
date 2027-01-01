@@ -85,14 +85,16 @@ export default function OnboardingPage() {
           <form onSubmit={onStep1} className="mt-6">
             <h1 className="text-2xl font-semibold">Your profile</h1>
             <p className="muted mt-2 text-sm">Name and timezone are used on dashboards and the status page.</p>
-            <label className="mt-6 block text-sm font-medium">Name</label>
-            <input className="input mt-2" name="name" required />
-            <label className="mt-4 block text-sm font-medium">Timezone</label>
+            <label className="mt-6 block text-sm font-medium">Name
+              <input className="input mt-2" name="name" required />
+            </label>
+            <label className="mt-4 block text-sm font-medium">Timezone
             <select className="select mt-2" name="timezone" defaultValue="UTC">
               {TIMEZONES.map((zone) => (
                 <option key={zone}>{zone}</option>
               ))}
             </select>
+            </label>
             {error ? <p className="mt-3 text-sm text-[var(--danger)]">{error}</p> : null}
             <button className="btn btn-primary mt-6" disabled={pending}>Continue</button>
           </form>
@@ -101,10 +103,12 @@ export default function OnboardingPage() {
           <form onSubmit={onStep2} className="mt-6">
             <h1 className="text-2xl font-semibold">First monitor</h1>
             <p className="muted mt-2 text-sm">Add the endpoint you care about most.</p>
-            <label className="mt-6 block text-sm font-medium">Name</label>
-            <input className="input mt-2" name="name" required placeholder="Payments API" />
-            <label className="mt-4 block text-sm font-medium">URL</label>
-            <input className="input mt-2" name="url" required placeholder="https://api.example.com/health" />
+            <label className="mt-6 block text-sm font-medium">Name
+              <input className="input mt-2" name="name" required placeholder="Payments API" />
+            </label>
+            <label className="mt-4 block text-sm font-medium">URL
+              <input className="input mt-2" name="url" required placeholder="https://api.example.com/health" />
+            </label>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               <label className="text-sm font-medium">Expected status
                 <input className="input mt-2" name="expectedStatus" type="number" defaultValue={200} />
@@ -130,8 +134,9 @@ export default function OnboardingPage() {
             <label className="mt-3 flex items-center gap-2 text-sm">
               <input type="checkbox" name="alertOnRecovery" defaultChecked /> Alert when a monitor recovers
             </label>
-            <label className="mt-4 block text-sm font-medium">Open incident after consecutive failures</label>
-            <input className="input mt-2" name="consecutiveFailuresToOpen" type="number" min={1} defaultValue={2} />
+            <label className="mt-4 block text-sm font-medium">Open incident after consecutive failures
+              <input className="input mt-2" name="consecutiveFailuresToOpen" type="number" min={1} defaultValue={2} />
+            </label>
             {error ? <p className="mt-3 text-sm text-[var(--danger)]">{error}</p> : null}
             <button className="btn btn-primary mt-6" disabled={pending}>Finish setup</button>
           </form>

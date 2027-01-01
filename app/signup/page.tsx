@@ -45,12 +45,15 @@ export default function SignupPage() {
       <form onSubmit={onSubmit} className="card w-full max-w-md p-8">
         <h1 className="text-2xl font-semibold">Create your account</h1>
         <p className="muted mt-2 text-sm">Personal workspace, isolated from every other user.</p>
-        <label className="mt-6 block text-sm font-medium">Name</label>
-        <input className="input mt-2" name="name" required />
-        <label className="mt-4 block text-sm font-medium">Email</label>
-        <input className="input mt-2" name="email" type="email" required />
-        <label className="mt-4 block text-sm font-medium">Password</label>
-        <input className="input mt-2" name="password" type="password" minLength={8} required />
+        <label className="mt-6 block text-sm font-medium">Name
+          <input className="input mt-2" name="name" required />
+        </label>
+        <label className="mt-4 block text-sm font-medium">Email
+          <input className="input mt-2" name="email" type="email" required />
+        </label>
+        <label className="mt-4 block text-sm font-medium">Password
+          <input className="input mt-2" name="password" type="password" minLength={8} required />
+        </label>
         {error ? <p className="mt-3 text-sm text-[var(--danger)]">{error}</p> : null}
         <button className="btn btn-primary mt-6 w-full" disabled={pending}>
           {pending ? "Creating…" : "Sign up"}

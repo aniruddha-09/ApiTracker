@@ -34,10 +34,12 @@ function LoginForm() {
     <form onSubmit={onSubmit} className="card w-full max-w-md p-8">
       <h1 className="text-2xl font-semibold">Log in</h1>
       <p className="muted mt-2 text-sm">Use your ApiTracker account or the demo credentials.</p>
-      <label className="mt-6 block text-sm font-medium">Email</label>
-      <input className="input mt-2" name="email" type="email" required />
-      <label className="mt-4 block text-sm font-medium">Password</label>
-      <input className="input mt-2" name="password" type="password" required />
+      <label className="mt-6 block text-sm font-medium">Email
+        <input className="input mt-2" name="email" type="email" required />
+      </label>
+      <label className="mt-4 block text-sm font-medium">Password
+        <input className="input mt-2" name="password" type="password" required />
+      </label>
       {error ? <p className="mt-3 text-sm text-[var(--danger)]">{error}</p> : null}
       <button className="btn btn-primary mt-6 w-full" disabled={pending}>
         {pending ? "Signing in…" : "Log in"}
