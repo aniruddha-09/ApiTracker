@@ -33,9 +33,9 @@ export function LatencyChart({
           <XAxis dataKey="label" hide />
           <YAxis stroke="var(--muted)" />
           <Tooltip />
-          <Area type="monotone" dataKey="latency" stroke="#0f766e" fill="#99f6e4" name="Latency" />
-          <Line type="monotone" dataKey="p50" stroke="#0369a1" dot={false} name="p50" />
-          <Line type="monotone" dataKey="p95" stroke="#c2410c" dot={false} name="p95" />
+          <Area type="monotone" dataKey="latency" stroke="#14b8a6" fill="#14b8a6" fillOpacity={0.28} name="Latency" />
+          <Line type="monotone" dataKey="p50" stroke="#38bdf8" dot={false} strokeWidth={2} name="p50" />
+          <Line type="monotone" dataKey="p95" stroke="#fb923c" dot={false} strokeWidth={2} name="p95" />
         </AreaChart>
       </ResponsiveContainer>
     </div>
@@ -51,7 +51,7 @@ export function StatusDonut({ counts }: { counts: Record<string, number> }) {
     <div className="h-64">
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
-          <Pie data={data} dataKey="value" nameKey="name" innerRadius={55} outerRadius={85}>
+          <Pie data={data} dataKey="value" nameKey="name" innerRadius={55} outerRadius={85} stroke="none">
             {data.map((entry, index) => (
               <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />
             ))}
