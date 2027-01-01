@@ -30,6 +30,7 @@ model User {
   createdAt                  DateTime @default(now())
   updatedAt                  DateTime @updatedAt
   monitors                   Monitor[]
+  incidents                  Incident[]
 }
 
 enum HttpMethod {
@@ -64,6 +65,7 @@ model Monitor {
   updatedAt            DateTime   @updatedAt
   assertions           Assertion[]
   checks               Check[]
+  incidents            Incident[]
 
   @@index([userId])
 }
@@ -103,4 +105,39 @@ model Check {
   responsePreview   String?
 
   @@index([monitorId, startedAt])
+}
+
+enum IncidentStatus {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+}
+
+model Incident {
+  id              String         @id @default(cuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  monitorId       String
+  monitor         Monitor        @relation(fields: [monitorId], references: [id], onDelete: Cascade)
+  status          IncidentStatus @default(OPEN)
+  title           String
+  openedAt        DateTime       @default(now())
+  acknowledgedAt  DateTime?
+  resolvedAt      DateTime?
+  postmortem      String?
+  events          IncidentEvent[]
+
+  @@index([userId, status])
+  @@index([monitorId, status])
+}
+
+model IncidentEvent {
+  id          String   @id @default(cuid())
+  incidentId  String
+  incident    Incident @relation(fields: [incidentId], references: [id], onDelete: Cascade)
+  type        String
+  message     String
+  createdAt   DateTime @default(now())
+
+  @@index([incidentId, createdAt])
 }
