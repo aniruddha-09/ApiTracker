@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Theme {
+  LIGHT
+  DARK
+  SYSTEM
+}
+
+model User {
+  id                         String   @id @default(cuid())
+  email                      String   @unique
+  passwordHash               String
+  name                       String?
+  timezone                   String   @default("UTC")
+  theme                      Theme    @default(SYSTEM)
+  defaultSlaMs               Int      @default(500)
+  statusPageSlug             String?  @unique
+  statusPageTitle            String?
+  onboardingComplete         Boolean  @default(false)
+  alertOnFailure             Boolean  @default(true)
+  alertOnRecovery            Boolean  @default(true)
+  consecutiveFailuresToOpen  Int      @default(2)
+  createdAt                  DateTime @default(now())
+  updatedAt                  DateTime @updatedAt
+}
