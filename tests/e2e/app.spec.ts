@@ -40,12 +40,12 @@ test("demo dashboard", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
   await expect(page.getByText("Overall uptime")).toBeVisible();
   await expect(page.getByText("p95 latency")).toBeVisible();
-  await expect(page.getByText("Payments API")).toBeVisible();
+  await expect(page.getByText("Payments API", { exact: true })).toBeVisible();
 });
 
 test("public status page", async ({ page }) => {
   await page.goto("/status/demo");
   await expect(page.getByRole("heading", { name: "ApiTracker Demo" })).toBeVisible();
-  await expect(page.getByText("Payments API")).toBeVisible();
+  await expect(page.getByText("Payments API", { exact: true })).toBeVisible();
   await expect(page.getByText("Recent incidents")).toBeVisible();
 });
