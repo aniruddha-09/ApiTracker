@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { prisma } from "@/lib/prisma";
 import { formatPercent, uptimePercent } from "@/lib/metrics";
+import { getStatusPage, utcDayBuckets } from "@/lib/status-page";
 
 export default async function StatusPage({
   params,
@@ -8,21 +8,7 @@ export default async function StatusPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const user = await prisma.user.findUnique({
-    where: { statusPageSlug: slug },
-    include: {
-      monitors: {
-        include: {
-          checks: {
-            where: { startedAt: { gte: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000) } },
-            orderBy: { startedAt: "asc" },
-          },
-          incidents: { orderBy: { openedAt: "desc" }, take: 8 },
-        },
-        orderBy: { name: "asc" },
-      },
-    },
-  });
+  const user = await getStatusPage(slug);
   if (!user) notFound();
 
   const incidents = user.monitors.flatMap((monitor) =>
@@ -37,12 +23,7 @@ export default async function StatusPage({
 
       <div className="mt-8 space-y-4">
         {user.monitors.map((monitor) => {
-          const days = Array.from({ length: 90 }, (_, index) => {
-            const day = new Date();
-            day.setUTCHours(0, 0, 0, 0);
-            day.setUTCDate(day.getUTCDate() - (89 - index));
-            const next = new Date(day);
-            next.setUTCDate(day.getUTCDate() + 1);
+          const days = utcDayBuckets().map(({ day, next }) => {
             const checks = monitor.checks.filter((check) => check.startedAt >= day && check.startedAt < next);
             if (checks.length === 0) return { key: day.toISOString(), state: "empty" as const };
             const ok = checks.every((check) => check.success);

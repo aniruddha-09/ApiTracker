@@ -27,10 +27,8 @@ export function ThemeProvider({
 
   useEffect(() => {
     const stored = window.localStorage.getItem("apitracker-theme") as Theme | null;
-    const next = stored ?? initial;
-    setThemeState(next);
-    applyTheme(next);
-  }, [initial]);
+    applyTheme(stored ?? theme);
+  }, [theme]);
 
   const value = useMemo(
     () => ({

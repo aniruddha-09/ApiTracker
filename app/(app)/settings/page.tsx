@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { signOut } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import { useTheme } from "@/components/theme-provider";
 
 type UserSettings = {
@@ -16,6 +17,7 @@ type UserSettings = {
 
 export default function SettingsPage() {
   const { setTheme } = useTheme();
+  const router = useRouter();
   const [user, setUser] = useState<UserSettings | null>(null);
   const [message, setMessage] = useState("");
 
@@ -110,7 +112,7 @@ export default function SettingsPage() {
           onClick={async () => {
             if (!confirm("Reset monitors, checks, and incidents?")) return;
             await fetch("/api/account/reset", { method: "POST" });
-            window.location.href = "/onboarding";
+            router.push("/onboarding");
           }}
         >
           Reset account data

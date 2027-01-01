@@ -6,7 +6,20 @@ import { hashPassword, verifyPassword } from "@/lib/password";
 export async function GET() {
   const user = await requireUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const { passwordHash: _, ...safe } = user;
+  const safe = {
+    id: user.id,
+    email: user.email,
+    name: user.name,
+    timezone: user.timezone,
+    theme: user.theme,
+    defaultSlaMs: user.defaultSlaMs,
+    statusPageSlug: user.statusPageSlug,
+    statusPageTitle: user.statusPageTitle,
+    onboardingComplete: user.onboardingComplete,
+    alertOnFailure: user.alertOnFailure,
+    alertOnRecovery: user.alertOnRecovery,
+    consecutiveFailuresToOpen: user.consecutiveFailuresToOpen,
+  };
   return NextResponse.json({ user: safe });
 }
 
@@ -56,6 +69,20 @@ export async function PATCH(request: Request) {
   }
 
   const updated = await prisma.user.update({ where: { id: user.id }, data });
-  const { passwordHash: _, ...safe } = updated;
-  return NextResponse.json({ user: safe });
+  return NextResponse.json({
+    user: {
+      id: updated.id,
+      email: updated.email,
+      name: updated.name,
+      timezone: updated.timezone,
+      theme: updated.theme,
+      defaultSlaMs: updated.defaultSlaMs,
+      statusPageSlug: updated.statusPageSlug,
+      statusPageTitle: updated.statusPageTitle,
+      onboardingComplete: updated.onboardingComplete,
+      alertOnFailure: updated.alertOnFailure,
+      alertOnRecovery: updated.alertOnRecovery,
+      consecutiveFailuresToOpen: updated.consecutiveFailuresToOpen,
+    },
+  });
 }
