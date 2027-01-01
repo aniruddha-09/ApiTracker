@@ -162,9 +162,12 @@ async function main() {
     let consecutive = 0;
     let openIncidentId: string | null = null;
 
-    for (let hour = 14 * 24; hour >= 0; hour -= 1) {
+    for (let hour = 90 * 24; hour >= 0; hour -= 1) {
       const startedAt = hoursAgo(hour);
-      const failed = Boolean(spec.failEvery && hour % spec.failEvery === 0);
+      const outage =
+        (spec.name === "Payments API" && hour >= 20 && hour <= 23) ||
+        (spec.name === "Search API" && hour >= 0 && hour <= 2);
+      const failed = outage || Boolean(spec.failEvery && hour % spec.failEvery === 0);
       const latencyMs = spec.latencyBase + ((hour * 17) % 90) + (failed ? 220 : 0);
       const success = !failed && latencyMs <= spec.latencySlaMs + 80;
       consecutive = success ? 0 : consecutive + 1;
@@ -193,10 +196,10 @@ async function main() {
           data: {
             userId: user.id,
             monitorId: monitor.id,
-            status: hour < 6 ? "OPEN" : "RESOLVED",
+            status: hour <= 2 ? "OPEN" : "RESOLVED",
             title: `${spec.name} failed consecutive checks`,
             openedAt: startedAt,
-            resolvedAt: hour < 6 ? null : hoursAgo(Math.max(hour - 2, 0)),
+            resolvedAt: hour <= 2 ? null : hoursAgo(Math.max(hour - 2, 0)),
             events: {
               create: [
                 { type: "opened", message: "Two consecutive checks failed", createdAt: startedAt },
