@@ -63,6 +63,7 @@ model Monitor {
   createdAt            DateTime   @default(now())
   updatedAt            DateTime   @updatedAt
   assertions           Assertion[]
+  checks               Check[]
 
   @@index([userId])
 }
@@ -87,4 +88,19 @@ model Assertion {
   createdAt  DateTime      @default(now())
 
   @@index([monitorId])
+}
+
+model Check {
+  id                String   @id @default(cuid())
+  monitorId         String
+  monitor           Monitor  @relation(fields: [monitorId], references: [id], onDelete: Cascade)
+  startedAt         DateTime @default(now())
+  latencyMs         Int?
+  statusCode        Int?
+  success           Boolean
+  error             String?
+  assertionResults  Json
+  responsePreview   String?
+
+  @@index([monitorId, startedAt])
 }
