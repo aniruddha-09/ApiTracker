@@ -18,7 +18,11 @@ export const metadata: Metadata = {
   description: "Uptime, latency, and JSON contract monitoring for HTTP APIs.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="en"
